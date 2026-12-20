@@ -3,8 +3,6 @@
 > 1 个认证中心（IdP）+ 2 个业务应用（SP），自研票据式单点登录，含单点登出。  
 > 技术栈：Python 3.11+ · FastAPI · Uvicorn · Jinja2 · SQLite + SQLAlchemy 2.x · Argon2 · httpx。
 
-> 说明：当前为 M1 交付的 README 骨架，最终版由 M7 汇总完善。
-
 ## 验收目标
 
 1. **一次登录**：在应用 A 登录一次；
@@ -106,13 +104,13 @@ sso-project/
 │   ├─ auth/            # M2 用户与认证
 │   ├─ protocol/        # M3 协议与安全
 │   ├─ session/         # M4 会话与单点登出
-│   ├─ templates/       # M6 前端模板（M1 已放占位）
+│   ├─ templates/       # M6 前端模板
 │   └─ static/          # M6 静态资源
 ├─ apps/
 │   ├─ sso_client/      # M5 SSO 客户端 SDK
 │   ├─ app_a/           # M5 应用 A
 │   ├─ app_b/           # M5 应用 B
-│   ├─ templates/       # M6 应用模板（M1 已放占位）
+│   ├─ templates/       # M6 应用模板
 │   └─ static/          # M6 应用静态资源
 ├─ tests/               # M7 自动化测试
 ├─ docs/                # M7 汇总文档 + 各模块文档
@@ -133,13 +131,24 @@ sso-project/
 | M4 | 会话与单点登出 | `idp/session/**` |
 | M5 | 业务应用接入 | `apps/sso_client/**`、`apps/app_a/**`、`apps/app_b/**` |
 | M6 | 前端门户 | `idp/templates/**`、`idp/static/**`、`apps/templates/**`、`apps/static/**` |
-| M7 | 测试与文档 | `tests/**`、`docs/**`、README 终稿 |
+| M7 田伊梦 | 测试与文档 | `tests/**`、`docs/**`、README 终稿 |
+
+## 测试
+
+```bash
+pytest -q
+pytest -m e2e -q
+```
+
+常规测试默认跳过 E2E。E2E 需要 hosts 映射及空闲的 8000–8002 端口，自行启动并回收三个服务，使用临时数据库。若演示服务已运行，先按 `Ctrl+C` 停止。使用 uv 时，在命令前加 `uv run`。
 
 ## 文档索引
 
-- 实现方案：`单点登录系统实现方案-七人独立分工版.md`（工作区外/任务书）
-- 各模块文档（开发中）：`docs/modules/M1-平台与契约.md` 等
-- 结课报告、部署与使用手册、测试报告、演示脚本：由 M7 汇总
+- [结课报告](docs/结课报告.md) 包含架构、时序、协议选型与安全清单。
+- [部署与使用手册](docs/部署与使用手册.md) 包含环境、运行入口与故障排查。
+- [测试报告](docs/测试报告.md) 包含用例矩阵、执行证据与缺陷记录。
+- [演示脚本](docs/演示脚本.md) 包含录屏步骤和预期现象。
+- 模块文档依次为 [M1 平台与契约](docs/modules/M1-平台与契约.md)、[M2 用户与认证](docs/modules/M2-用户与认证.md)、[M3 协议与安全](docs/modules/M3-协议与安全.md)、[M4 会话与单点登出](docs/modules/M4-会话与单点登出.md)、[M5 业务应用接入](docs/modules/M5-业务应用接入.md)、[M6 前端门户](docs/modules/M6-前端门户.md)。
 
 ## 开发约定摘要
 
