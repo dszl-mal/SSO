@@ -75,6 +75,8 @@ def service_validate(
     except Exception:
         logger.exception("登记应用局部会话失败 user_id=%s", validated.user_id)
         raise
+    # 真实 M4 仅 flush 不提交，须由本入口提交局部会话。
+    db.commit()
 
     user = auth.get_user(db, validated.user_id)
     if user is None:
