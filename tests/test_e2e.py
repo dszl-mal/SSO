@@ -39,7 +39,8 @@ def _check_hosts_and_ports() -> None:
     for base in SERVICES:
         url = httpx.URL(base)
         try:
-            connection = socket.create_connection((url.host, url.port), timeout=0.3)
+            # Windows 可能需要约 2 秒才会对空闲的回环端口返回连接拒绝。
+            connection = socket.create_connection((url.host, url.port), timeout=3.0)
         except ConnectionRefusedError:
             continue
         except OSError as exc:
